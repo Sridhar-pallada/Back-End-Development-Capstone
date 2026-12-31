@@ -1,31 +1,25 @@
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from django.contrib.auth.models import User
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.models import User
 
 
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
         max_length=100,
         required=True,
-        widget=forms.TextInput(
-            attrs={
-                "placeholder": "Username",
-                "class": "form-control",
-            }
-        ),
+        widget=forms.TextInput(attrs={
+            "placeholder": "Username",
+            "class": "form-control",
+        }),
     )
+
     password = forms.CharField(
         max_length=50,
         required=True,
-        widget=forms.PasswordInput(
-            attrs={
-                "placeholder": "Password",
-                "class": "form-control",
-                "data-toggle": "password",
-                "id": "password",
-                "name": "password",
-            }
-        ),
+        widget=forms.PasswordInput(attrs={
+            "placeholder": "Password",
+            "class": "form-control",
+        }),
     )
 
     class Meta:
@@ -33,32 +27,30 @@ class LoginForm(AuthenticationForm):
         fields = ["username", "password"]
 
 
-class SignUpForm(AuthenticationForm):
+class SignUpForm(UserCreationForm):
     username = forms.CharField(
         max_length=100,
         required=True,
-        widget=forms.TextInput(
-            attrs={
-                "placeholder": "Username",
-                "class": "form-control",
-            }
-        ),
+        widget=forms.TextInput(attrs={
+            "placeholder": "Username",
+            "class": "form-control",
+        }),
     )
-    password = forms.CharField(
-        max_length=50,
-        required=True,
-        widget=forms.PasswordInput(
-            attrs={
-                "placeholder": "Password",
-                "class": "form-control",
-                "data-toggle": "password",
-                "id": "password",
-                "name": "password",
-                "minlength": "3"
-            }
-        ),
+
+    password1 = forms.CharField(
+        widget=forms.PasswordInput(attrs={
+            "placeholder": "Password",
+            "class": "form-control",
+        }),
+    )
+
+    password2 = forms.CharField(
+        widget=forms.PasswordInput(attrs={
+            "placeholder": "Confirm Password",
+            "class": "form-control",
+        }),
     )
 
     class Meta:
         model = User
-        fields = ["username", "password"]
+        fields = ["username", "password1", "password2"]
